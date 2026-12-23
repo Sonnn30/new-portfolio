@@ -10,6 +10,7 @@ import Project_detail from './components/project_detail'
 import Tech_stack from './components/tech_stack'
 import Chatbot from './components/chatbot'
 import Journey from "./components/journey"
+import Welcome from './components/welcome'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -28,6 +29,7 @@ function App() {
   return (
     <main className={`flex flex-col ${isDetail ? '' : 'gap-25'}`}>
       <ScrollToTop />
+      <Welcome />
       {!isDetail && <Navbar/>}
       <Routes>
         <Route path='/' element={
