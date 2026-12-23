@@ -57,7 +57,7 @@ export default function Navbar() {
       {/* TAMBAHAN: tombol hamburger (hanya di layar kecil) */}
       <button
         type="button"
-        className="md:hidden p-2 text-[#1E89FB] hover:cursor-pointer"
+        className="md:hidden relative z-[60] p-2 text-[#1E89FB] hover:cursor-pointer"
         onClick={() => setMenuOpen(!menuOpen)}
         aria-label={menuOpen ? 'Tutup menu' : 'Buka menu'}
         aria-expanded={menuOpen}
@@ -68,7 +68,7 @@ export default function Navbar() {
       </button>
 
       <div
-        className="flex gap-4 max-md:hidden max-md:data-[open=true]:flex max-md:absolute max-md:top-full max-md:inset-x-0 max-md:z-50 max-md:flex-col max-md:gap-2 max-md:bg-white max-md:p-4 max-md:shadow-lg"
+        className="flex gap-4 max-md:hidden max-md:data-[open=true]:flex max-md:absolute max-md:top-0 max-md:inset-x-0 max-md:z-50 max-md:flex-col max-md:gap-2 max-md:bg-white max-md:p-4 max-md:pt-20 max-md:shadow-lg"
         data-open={menuOpen}
         onClick={handleNavigate}
       >
