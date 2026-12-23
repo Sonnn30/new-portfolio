@@ -226,13 +226,13 @@ export default function Chatbot() {
     }
 
     return (
-        <div className='fixed right-0 bottom-0 p-7'>
+        <div className='fixed right-0 bottom-0 p-7 max-sm:p-3'>
             {ishide ? (
                 <button className='flex justify-center items-center rounded-full bg-[#1E89FB] w-14 h-14 shadow-[#107bee] shadow-xl/30 hover:cursor-pointer hover:scale-110' onClick={() => setIsHide(false)}>
                     <img src="/chatbot-logo.svg" alt="chabot" className='w-8 h-8' />
                 </button>
             ) : (
-                <div ref={shellRef} className='relative flex flex-col gap-4 bg-linear-to-br from-[#0858ae] to-[#62adfd] w-115 h-145 rounded-xl shadow-2xl'>
+                <div ref={shellRef} className='relative flex flex-col gap-4 bg-linear-to-br from-[#0858ae] to-[#62adfd] w-115 h-145 rounded-xl shadow-2xl max-lg:max-h-[calc(100dvh-3.5rem)] max-sm:w-[calc(100vw-1.5rem)] max-sm:max-h-[calc(100dvh-1.5rem)]'>
 
                     {/* HALAMAN AWAL: tampil sampai animasi selesai */}
                     {(!change_page || startClip) && !showWelcome && (
@@ -249,7 +249,7 @@ export default function Chatbot() {
                                 <p className='text-blue-100 font-semibold text-[16px]'>How can I help you explore more about Wilson today?</p>
                             </div>
 
-                            <div className='flex flex-wrap gap-2 px-4 mt-5'>
+                            <div className='flex flex-wrap gap-2 px-4 mt-5 max-lg:flex-1 max-lg:min-h-0 max-lg:content-start max-lg:overflow-y-auto max-lg:mb-15 max-lg:pb-2 max-sm:mt-0'>
                                 {messages.map((text, index) => (
                                     <motion.div
                                         key={index}
@@ -310,11 +310,11 @@ export default function Chatbot() {
                                 {data_msg.map((chat, index) => (
                                     chat.role == 'user' ? (
                                         <div key={index} className='bg-linear-to-r from-[#4da2fd] to-[#0858ae] self-end max-w-[80%] px-3 rounded-t-xl rounded-l-xl rounded-br-sm'>
-                                            <p className='text-white font-semibold px-0.5 py-2 text-[14px]'>{chat.message}</p>
+                                            <p className='text-white font-semibold px-0.5 py-2 text-[14px] max-sm:break-words'>{chat.message}</p>
                                         </div>
                                     ) : (
                                         <div key={index} className='bg-white border-2 border-blue-200 shadow-xl/20 shadow-blue-200 self-start max-w-[100%] min-w-0 px-3 rounded-t-xl rounded-r-xl rounded-bl-sm'>
-                                            <div className='text-black font-semibold px-0.5 py-3 text-[14px]'>
+                                            <div className='text-black font-semibold px-0.5 py-3 text-[14px] max-sm:break-words'>
                                                 {chat.isNew
                                                     ? <TypingText text={chat.message} onType={scrollToBottom} />
                                                     : parseMarkdown(chat.message)}
@@ -376,7 +376,7 @@ export default function Chatbot() {
                                 transition={{ duration: 1.2 }}
                             >
                                 <motion.img initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ duration: 0.3, ease: easeInOut }} src="/door-open.svg" alt="open" className='w-30 h-30 drop-shadow-[0_-5px_25px_#fde047] drop-shadow-yellow-300' />
-                                <motion.p initial={{ y: 35, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.6, ease: easeInOut, delay:0.3 }} className='text-white font-bold text-3xl'>Hello & Welcome!</motion.p>
+                                <motion.p initial={{ y: 35, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.6, ease: easeInOut, delay:0.3 }} className='text-white font-bold text-3xl max-sm:text-2xl'>Hello & Welcome!</motion.p>
                                 <motion.p initial={{ y: 35, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.9, ease: easeInOut, delay:0.3 }} className='text-white text-[16px]'>Nice to meet you! How can I help you today?</motion.p>
                             </motion.div>
                         )}
@@ -392,7 +392,7 @@ export default function Chatbot() {
                             transition={{ duration: 0.3 }}
                         >
                             <motion.img initial={{ scale: 0 }} animate={{ scale: 1 , rotate:[0, 15, -15, 0]}} transition={{ scale: {duration: 0.3, ease: easeInOut}, rotate: {duration:1, ease: easeInOut, delay:0.7} }} src="/bye.svg" alt="bye" className='w-30 h-30 drop-shadow-[0_-12px_35px_#fde047] drop-shadow-yellow-300 rounded-full' />
-                            <motion.p initial={{ y: 35, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.5, ease: easeInOut }} className='text-white font-bold text-3xl'>Bye & See You!</motion.p>
+                            <motion.p initial={{ y: 35, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.5, ease: easeInOut }} className='text-white font-bold text-3xl max-sm:text-2xl'>Bye & See You!</motion.p>
                             <motion.p initial={{ y: 35, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.7, ease: easeInOut }} className='text-white text-[16px]'>See you again next time!</motion.p>
                         </motion.div>
                     )}

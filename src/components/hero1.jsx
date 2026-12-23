@@ -20,18 +20,18 @@ export default function hero1() {
   useTyping(boxRef, 20, true, () => setTerminal(true)) 
   useTyping(termRef, 20, ishide)
   return (
-    <div className='flex justify-between px-55 py-40 -mt-30 mb-25 h-full'>
-      <div className='flex flex-col gap-5 w-[50%]'>
+    <div className='flex justify-between px-55 py-40 -mt-30 mb-25 h-full max-2xl:px-16 max-2xl:gap-10 max-lg:flex-col max-lg:px-8 max-lg:pt-32 max-lg:pb-0 max-lg:mb-0 max-lg:overflow-x-clip max-sm:px-4'>
+      <div className='flex flex-col gap-5 w-[50%] max-lg:w-full'>
         <div ref={fieldRef} className={`flex justify-center items-center gap-2 px-3 py-1 bg-[#c8e5f9] border-1 border-[#35a2f6] w-75 rounded-2xl transition-all duration-600 ease-in-out ${fieldVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
           <img src="/sparkles.svg" alt="sparkles" width={15} height={15}/>
            <p className='text-[#1E89FB] font-semibold'>AI • Data • Software Engineering</p>
         </div>
         <div className='flex flex-col gap-4'>
-          <h1 ref={roleRef} className={`text-[64px] font-extrabold transition-all duration-700 ease-in-out ${roleVisible ? "opacity-100 translate-y-0": "opacity-0 translate-y-20"}`}>AI <span className='bg-gradient-to-r from-[#2293E4] via-[#667EEA] to-[#6D28D9] bg-clip-text text-transparent'>Engineer.</span></h1>
-          <h3 ref={subjudulRef} className={`text-[24px] font-semibold transition-all duration-750 ease-in-out ${subjudulVisible ? "opacity-100 translate-y-0": "opacity-0 translate-y-20"}`}>Turning Data into Intelligent Solutions</h3>
-          <p ref={descRef} className={`text-[16px] transition-all duration-800 ease-in-out ${descVisible ? "opacity-100 translate-y-0": "opacity-0 translate-y-20"}`}>I craft smart systems powered by data and AI to solve real-world problems and <br />build a better tomorrow.</p>
+          <h1 ref={roleRef} className={`text-[64px] font-extrabold transition-all duration-700 ease-in-out max-sm:text-[44px] ${roleVisible ? "opacity-100 translate-y-0": "opacity-0 translate-y-20"}`}>AI <span className='bg-gradient-to-r from-[#2293E4] via-[#667EEA] to-[#6D28D9] bg-clip-text text-transparent'>Engineer.</span></h1>
+          <h3 ref={subjudulRef} className={`text-[24px] font-semibold transition-all duration-750 ease-in-out max-sm:text-[20px] ${subjudulVisible ? "opacity-100 translate-y-0": "opacity-0 translate-y-20"}`}>Turning Data into Intelligent Solutions</h3>
+          <p ref={descRef} className={`text-[16px] transition-all duration-800 ease-in-out max-sm:[&>br]:hidden ${descVisible ? "opacity-100 translate-y-0": "opacity-0 translate-y-20"}`}>I craft smart systems powered by data and AI to solve real-world problems and <br />build a better tomorrow.</p>
         </div>
-        <div ref={skillRef} className={`flex gap-2 transition-all duration-850 ease-in-out ${skillVisible ? "opacity-100 translate-y-0": "opacity-0 translate-y-20"}`}>
+        <div ref={skillRef} className={`flex gap-2 transition-all duration-850 ease-in-out max-2xl:flex-wrap ${skillVisible ? "opacity-100 translate-y-0": "opacity-0 translate-y-20"}`}>
           <div className='flex justify-center items-center bg-[#FFFFFF] px-4 py-1 rounded-xl border-1 border-[#BDE1FD]'>
             <p className='text-[#1E89FB] text-[13px] font-medium'>Python</p>
           </div>
@@ -48,12 +48,12 @@ export default function hero1() {
             <p className='text-[#1E89FB] text-[13px] font-medium'>Software Engineering</p>
           </div>
         </div>
-        <div ref={contactRef} className={`flex gap-5 transition-all duration-900 ease-in-out ${contactVisible ? "opacity-100 translate-y-0": "opacity-0 translate-y-20"}`}>
-          <button className='flex gap-3 bg-[#1E89FB] w-40 px-3 py-2.5 justify-center items-center rounded-3xl hover:cursor-pointer'>
+        <div ref={contactRef} className={`flex gap-5 transition-all duration-900 ease-in-out max-sm:gap-3 ${contactVisible ? "opacity-100 translate-y-0": "opacity-0 translate-y-20"}`}>
+          <button className='flex gap-3 bg-[#1E89FB] w-40 px-3 py-2.5 max-sm:w-auto max-sm:flex-1 justify-center items-center rounded-3xl hover:cursor-pointer'>
             <p className='text-[15px] font-bold text-white'>Projects</p>
             <img src="/arrow-icon.svg" alt="arrow" width={20} height={20}/>
           </button>
-          <button className='flex gap-3 bg-white border-2 border-[#1E89FB] w-40 px-3 py-2.5 justify-center items-center rounded-3xl hover:cursor-pointer'>
+          <button className='flex gap-3 bg-white border-2 border-[#1E89FB] w-40 px-3 py-2.5 max-sm:w-auto max-sm:flex-1 justify-center items-center rounded-3xl hover:cursor-pointer'>
             <p className='text-[15px] font-bold text-[#1E89FB]'>Connect</p>
             <img src="/Contact.svg" alt="mail" width={24} height={24}/>
           </button>
@@ -73,7 +73,7 @@ export default function hero1() {
       <div ref={(el) => {
           boxRef.current = el
           viewRef.current = el
-        }} className={`relative flex flex-col gap-3 font-mono bg-black rounded-3xl w-[47%] border px-7 py-8 z-0 transition-all duration-950 ease-in-out ${boxVisible ? "opacity-100 translate-x-0": "opacity-0 translate-x-40"}`}>
+        }} className={`relative flex flex-col gap-3 font-mono bg-black rounded-3xl w-[47%] border px-7 py-8 max-xl:text-sm max-lg:w-full max-sm:px-3 max-sm:py-5 max-sm:text-xs z-0 transition-all duration-950 ease-in-out ${boxVisible ? "opacity-100 translate-x-0": "opacity-0 translate-x-40"}`}>
         <div className='flex justify-between px-3'>
           <div className='flex gap-2'>
             <div className='bg-[#ff5f57] rounded-full w-4.5 h-4.5'></div>
@@ -87,29 +87,29 @@ export default function hero1() {
             </div>
           </div>
         </div>
-        <p className='text-[#666c74] text-lg'># about_wilson.py</p>
+        <p className='text-[#666c74] text-lg max-sm:text-sm'># about_wilson.py</p>
         <div className='flex flex-col gap-5'>
           <p className='text-[#ffcb6b]'><span className='text-[#c792ea]'>class</span> Wilson<span className='text-white'>:</span></p>
           <div className='flex flex-col gap-1 -mt-5'>
-            <p className='text-white ml-8'>name <span className='ml-13'>= <span className='text-[#a5e075]'>"Wilson Prajnawira"</span></span></p>
-            <p className='text-white ml-8'>from <span className='ml-13'>= <span className='text-[#a5e075]'>"Jakarta, Indonesia"</span></span></p>
-            <p className='text-white ml-8'>University = <span className='text-[#a5e075]'>"Bina Nusantara University"</span></p>
+            <p className='text-white ml-8 max-sm:ml-3'>name <span className='ml-13 max-sm:ml-4'>= <span className='text-[#a5e075]'>"Wilson Prajnawira"</span></span></p>
+            <p className='text-white ml-8 max-sm:ml-3'>from <span className='ml-13 max-sm:ml-4'>= <span className='text-[#a5e075]'>"Jakarta, Indonesia"</span></span></p>
+            <p className='text-white ml-8 max-sm:ml-3'>University = <span className='text-[#a5e075]'>"Bina Nusantara University"</span></p>
           </div>
           <div className='flex flex-col gap-1'>
-            <p className='text-white ml-8'>currently = {"{"}</p>
-            <p className='text-white ml-17'><span className='text-[#a5e075]'>"studying"</span>: <span className='text-[#a5e075]'>"Fast-track Master's @ Binus"</span>,</p>
-            <p className='text-white ml-17'><span className='text-[#a5e075]'>"learning"</span>: {"["}<span className='text-[#a5e075]'>"LangChain", "LangGraph", "LLM agents"</span>{"]"},</p>
-            <p className='text-white ml-17'><span className='text-[#a5e075]'>"building"</span>: <span className='text-[#a5e075]'>"RAG chatbots & Website"</span>,</p>
-            <p className='text-white ml-8'>{"}"}</p>
+            <p className='text-white ml-8 max-sm:ml-3'>currently = {"{"}</p>
+            <p className='text-white ml-17 max-sm:ml-7'><span className='text-[#a5e075]'>"studying"</span>: <span className='text-[#a5e075]'>"Fast-track Master's @ Binus"</span>,</p>
+            <p className='text-white ml-17 max-sm:ml-7'><span className='text-[#a5e075]'>"learning"</span>: {"["}<span className='text-[#a5e075]'>"LangChain", "LangGraph", "LLM agents"</span>{"]"},</p>
+            <p className='text-white ml-17 max-sm:ml-7'><span className='text-[#a5e075]'>"building"</span>: <span className='text-[#a5e075]'>"RAG chatbots & Website"</span>,</p>
+            <p className='text-white ml-8 max-sm:ml-3'>{"}"}</p>
           </div>
           <div className='flex flex-col gap-1'>
-            <p className='text-white ml-8'>mindset = <span className='text-[#a5e075]'>"Ship it, learn from it, make it better."</span></p>
-            <p className='text-white ml-8'>status = <span className='text-[#a5e075]'>"Open to opportunities"</span></p>
+            <p className='text-white ml-8 max-sm:ml-3'>mindset = <span className='text-[#a5e075]'>"Ship it, learn from it, make it better."</span></p>
+            <p className='text-white ml-8 max-sm:ml-3'>status = <span className='text-[#a5e075]'>"Open to opportunities"</span></p>
           </div>
         </div>
         {
           ishide && (
-            <div className='absolute w-full bg-black px-4 top-95 left-1/2 -translate-x-1/2 -translate-y-1/2 z-99'>
+            <div className='absolute w-full bg-black px-4 top-95 left-1/2 -translate-x-1/2 -translate-y-1/2 z-99 max-sm:top-auto max-sm:bottom-3 max-sm:translate-y-0'>
               <div ref={termRef} className='flex flex-col border-2 border-[#2f81f7] rounded-lg'>
                 <div className='flex justify-between items-center text-[#8b949e] px-2'>
                   <div className='flex gap-4 items-center'>

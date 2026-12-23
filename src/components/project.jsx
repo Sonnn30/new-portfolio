@@ -151,10 +151,10 @@ export default function Project() {
     }, [isViewTech])
 
   return (
-    <div className='relative flex flex-col items-center justify-center gap-10 md:mb-40'>
-      <h1 ref={titleRef} className={`text-[#1E89FB] font-semibold text-[40px] ${titleVisible? `opacity-100 translate-y-0 ${titleAnimate ? 'transition-all duration-800 ease-out' : ''}`: 'opacity-0 translate-y-20'}`}>Portfolio Showcase</h1>
-      <div className='w-[85%] h-40 flex items-center justify-center gap-4 bg-white rounded-lg shadow-xl'>
-        <div className={`flex flex-col items-center justify-center w-[32%] h-30 rounded-md hover:cursor-pointer ${
+    <div className='relative flex flex-col items-center justify-center gap-10 md:mb-40 mt-25 max-2xl:overflow-x-clip'>
+      <h1 ref={titleRef} className={`text-[#1E89FB] font-semibold text-[40px] max-sm:text-[28px] max-sm:text-center ${titleVisible? `opacity-100 translate-y-0 ${titleAnimate ? 'transition-all duration-800 ease-out' : ''}`: 'opacity-0 translate-y-20'}`}>Portfolio Showcase</h1>
+      <div className='w-[85%] h-40 flex items-center justify-center gap-4 max-md:w-[92%] max-md:h-auto max-md:gap-1 max-md:p-2 bg-white rounded-lg shadow-xl'>
+        <div className={`flex flex-col items-center justify-center w-[32%] h-30 rounded-md hover:cursor-pointer max-md:h-24 max-md:gap-1 max-md:[&>img]:w-10 max-md:[&>img]:h-10 max-md:[&>p]:text-[15px] ${
                             isClick === 'Project' ? 'bg-[#c9e3fe]' : 'bg-white hover:bg-[#e0ecff] duration-150'
                         }`} onClick={() => setClick('Project')}>
             { isClick === 'Project' 
@@ -172,7 +172,7 @@ export default function Project() {
 
             )}
         </div>
-        <div className={`flex flex-col items-center justify-center w-[32%] h-30 rounded-md hover:cursor-pointer ${
+        <div className={`flex flex-col items-center justify-center w-[32%] h-30 rounded-md hover:cursor-pointer max-md:h-24 max-md:gap-1 max-md:[&>img]:w-10 max-md:[&>img]:h-10 max-md:[&>p]:text-[15px] ${
                             isClick === 'Certificate' ? 'bg-[#c9e3fe]' : 'bg-white hover:bg-[#e0ecff] duration-150'
                         }`} onClick={() => setClick('Certificate')}>
             { isClick === 'Certificate' 
@@ -190,7 +190,7 @@ export default function Project() {
 
             )}
         </div>
-        <div className={`flex flex-col items-center justify-center w-[32%] h-30 rounded-md hover:cursor-pointer ${
+        <div className={`flex flex-col items-center justify-center w-[32%] h-30 rounded-md hover:cursor-pointer max-md:h-24 max-md:gap-1 max-md:[&>img]:w-10 max-md:[&>img]:h-10 max-md:[&>p]:text-[15px] ${
                             isClick === 'Tech' ? 'bg-[#c9e3fe]' : 'bg-white hover:bg-[#e0ecff] duration-150'
                         }`} onClick={() => setClick('Tech')}>
             { isClick === 'Tech' 
@@ -215,7 +215,7 @@ export default function Project() {
         <div className='w-[85%] mx-auto'>  
             <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
                 {projectList.map((project, index)=> (
-                    <div key={project.id} data-card data-id={`project-${project.id}`} className={`flex flex-col gap-3 w-full h-135 bg-gradient-to-b from-[#B9E0FF] to-[#81CFFF] border-2 border-[#1E89FB] rounded-2xl shadow-lg shadow-[#1E89FB] p-8 ${
+                    <div key={project.id} data-card data-id={`project-${project.id}`} className={`flex flex-col gap-3 w-full h-135 bg-gradient-to-b from-[#B9E0FF] to-[#81CFFF] border-2 border-[#1E89FB] rounded-2xl shadow-lg shadow-[#1E89FB] p-8 max-2xl:h-auto max-sm:p-4 ${
                             visibleCards[`project-${project.id}`]  
                                 ? 'opacity-100 translate-x-0 translate-y-0 scale-100 transition-all duration-700'
                                 : `opacity-0 ${effects[index % effects.length]}`
@@ -223,7 +223,7 @@ export default function Project() {
                         <img src={project.img_url} alt={project.title} width={845} height={100} className='border-2 border-[#1E89FB] rounded-2xl'/>
                         <h5 className='font-bold text-[18px]'>{project.title}</h5>
                         <p className='text-[16px]'>{project.short_desc}</p>
-                        <button className='flex justify-center items-center gap-2 border-2 border-[#1E89FB] bg-white w-[18%] h-[8%] rounded-lg hover:cursor-pointer hover:shadow shadow-[#B9E0FF] hover:scale-105 duration-200' onClick={() => {localStorage.setItem('selectedId', project.id) 
+                        <button className='flex justify-center items-center gap-2 border-2 border-[#1E89FB] bg-white w-[18%] h-[8%] rounded-lg max-2xl:w-auto max-2xl:h-auto max-2xl:px-4 max-2xl:py-2 max-2xl:self-start max-2xl:mt-auto hover:cursor-pointer hover:shadow shadow-[#B9E0FF] hover:scale-105 duration-200' onClick={() => {localStorage.setItem('selectedId', project.id) 
                             navigate('/project-detail')}}>
                             <p className='text-[#1E89FB] font-semibold]'>View Detail</p>
                             <img src="/arrow-icon-right.svg" alt="" width={20} height={20}/>
@@ -235,9 +235,9 @@ export default function Project() {
         : isClick === 'Certificate' ?
 
         <div className='w-[85%] mx-auto'>
-            <div className='grid grid-cols-2 md:grid-cols-5 gap-x-5 gap-y-7'>
+            <div className='grid grid-cols-2 md:grid-cols-5 gap-x-5 gap-y-7 max-sm:grid-cols-1 md:max-lg:grid-cols-3 lg:max-2xl:grid-cols-4'>
                 {certificateList.map((certif, index)=> (
-                    <div key={certif.id} data-card data-id={`certif-${certif.id}`} className={`flex flex-col items-center w-full h-98 bg-gradient-to-b from-[#CEE9FF] to-[#ACD4FF]  border-2 border-[#1E89FB] rounded-2xl gap-5 py-5 ${
+                    <div key={certif.id} data-card data-id={`certif-${certif.id}`} className={`flex flex-col items-center w-full h-98 max-2xl:h-auto bg-gradient-to-b from-[#CEE9FF] to-[#ACD4FF]  border-2 border-[#1E89FB] rounded-2xl gap-5 py-5 ${
                             visibleCards[`certif-${certif.id}`]
                                 ? 'opacity-100 translate-x-0 translate-y-0 scale-100 transition-all duration-700'
                                 : `opacity-0 ${effects[index % effects.length]}`
@@ -250,7 +250,7 @@ export default function Project() {
                             <p className='text-[14px] font-bold text-[#1E89FB]'>by {certif.by}</p>
                         </div>
                         <div className='w-[90%] h-[1px] bg-[#1E89FB]'></div>
-                        <a href={certif.link} className='flex items-center justify-center gap-3 w-[40%] h-[13%] border-2 border-[#1E89FB] bg-[#E0F2FE] rounded-xl hover:cursor-pointer'>
+                        <a href={certif.link} className='flex items-center justify-center gap-3 w-[40%] h-[13%] max-2xl:w-auto max-2xl:h-auto max-2xl:px-6 max-2xl:py-2 border-2 border-[#1E89FB] bg-[#E0F2FE] rounded-xl hover:cursor-pointer'>
                             <p className='font-semibold text-[20px]'>View</p>
                             <img src="/redirect-logo.svg" alt="redirect" width={20} height={20} className='mt-1'/>
                         </a>
@@ -260,9 +260,9 @@ export default function Project() {
         </div>
         :
         <div className='w-[85%] mx-auto'>
-            <div className='grid grid-cols-2 md:grid-cols-5 gap-x-5 gap-y-7'>
+            <div className='grid grid-cols-2 md:grid-cols-5 gap-x-5 gap-y-7 max-sm:grid-cols-1 md:max-lg:grid-cols-3 lg:max-2xl:grid-cols-4'>
                 {techList.map((tech, index) => (
-                <div key={tech.id} data-card data-id={`tech-${tech.id}`} className={`flex flex-col items-center w-full h-95 bg-gradient-to-b from-[#CEE9FF] to-[#ACD4FF]  border-2 border-[#1E89FB] rounded-2xl gap-6 py-5 ${
+                <div key={tech.id} data-card data-id={`tech-${tech.id}`} className={`flex flex-col items-center w-full h-95 max-2xl:h-auto bg-gradient-to-b from-[#CEE9FF] to-[#ACD4FF]  border-2 border-[#1E89FB] rounded-2xl gap-6 py-5 ${
                             visibleCards[`tech-${tech.id}`]  
                                 ? 'opacity-100 translate-x-0 translate-y-0 scale-100 transition-all duration-700'
                                 : `opacity-0 ${effects[index % effects.length]}`
@@ -274,14 +274,14 @@ export default function Project() {
                         <p className='text-[18px] font-semibold text-start leading-tight'>{tech.title}</p>
                         <p className='text-[16px] font-bold text-[#1E89FB]'>{tech.category}</p>
                     </div>
-                    <div className='w-[87%] h-[12%] flex justify-between items-center px-4 border-2 border-[#1E89FB] bg-[#E0F2FE] rounded-lg'>
-                        <p className='text-[#1E89FB] text-[18px] font-bold'>{check_level(tech.level)}</p>
-                        <div className='flex justify-center items-center bg-white w-[18%] rounded-md'>
+                    <div className='w-[87%] h-[12%] flex justify-between items-center px-4 max-2xl:h-auto max-2xl:py-2 max-2xl:px-2 border-2 border-[#1E89FB] bg-[#E0F2FE] rounded-lg'>
+                        <p className='text-[#1E89FB] text-[18px] font-bold max-xl:text-[15px]'>{check_level(tech.level)}</p>
+                        <div className='flex justify-center items-center bg-white w-[18%] rounded-md max-2xl:w-auto max-2xl:px-2'>
                             <p className='text-[#1E89FB] text-[16px] font-bold'>{tech.level}%</p>
                         </div>
                     </div>
                     <div className='w-[90%] h-[1px] bg-[#1E89FB]'></div>
-                    <button className='flex items-center justify-center gap-3 w-[45%] h-[13%] border-2 border-[#1E89FB] bg-[#E0F2FE] rounded-xl hover:cursor-pointer'     onClick={() => {
+                    <button className='flex items-center justify-center gap-3 w-[45%] h-[13%] max-2xl:w-auto max-2xl:h-auto max-2xl:px-6 max-2xl:py-2 border-2 border-[#1E89FB] bg-[#E0F2FE] rounded-xl hover:cursor-pointer'     onClick={() => {
                             setSelectedSkillId(tech.id)
                             setIsViewTech(true)}}>
                         <p className='font-semibold text-[20px]'>View</p>
@@ -295,7 +295,7 @@ export default function Project() {
       }
       {isViewTech && (
         <div className='fixed inset-0 z-50 flex justify-center items-center w-full h-full bg-white/30 backdrop-blur-md overflow-hidden'>
-            <div className='relative flex flex-col gap-2 w-[58%] max-h-[90vh] overflow-y-auto pb-5 bg-white rounded-3xl overflow-x-hidden'> 
+            <div className='relative flex flex-col gap-2 w-[58%] max-h-[90vh] max-xl:w-[80%] max-md:w-[94%] overflow-y-auto pb-5 bg-white rounded-3xl overflow-x-hidden'> 
                 <div className='absolute flex items-center justify-center top-3 right-3 w-8 h-8 bg-white rounded-full hover:cursor-pointer' onClick={closeModal}>
                     <img src="/close-svgrepo-com.svg" alt="close" className='w-5 h-5'/>
                 </div>
@@ -325,8 +325,8 @@ export default function Project() {
                         </div>
                     </div>
                 </div>
-                <div className='flex gap-5 px-6 pt-4 '>
-                    <div className='flex flex-col gap-5 w-[50%]'>
+                <div className='flex gap-5 px-6 pt-4  max-lg:flex-col max-sm:px-3'>
+                    <div className='flex flex-col gap-5 w-[50%] max-lg:w-full'>
                         <div className='flex flex-col gap-5'>
                             <div className='flex items-center gap-1 '>
                                 <img src="/about.svg" alt="about" className='w-6 h-6'/>
@@ -357,16 +357,16 @@ export default function Project() {
                             <div className='flex flex-col gap-1'>
                                 <div className='flex items-center gap-2 font-semibold'>
                                     <img src="/redirect-logo-b.svg" alt="redirect" className='w-5 h-5'/>
-                                    <a href={fixUrl(skillList.link)} target='_blank' rel='noopener noreferrer' className='text-[#1E89FB]'>{skillList.link}</a>
+                                    <a href={fixUrl(skillList.link)} target='_blank' rel='noopener noreferrer' className='text-[#1E89FB] max-2xl:min-w-0 max-2xl:break-all'>{skillList.link}</a>
                                 </div>
                                 <p>Visit for documentation and tutorials.</p>
                             </div>
                         </div>
                         
                     </div>
-                    <div className='flex flex-col w-[50%] gap-3'>
+                    <div className='flex flex-col w-[50%] gap-3 max-lg:w-full'>
                         <div className='flex flex-col w-full h-72 bg-[#eefdf4] py-4 gap-3 rounded-xl shadow'>
-                            <div className='flex items-center gap-3 px-9 '>
+                            <div className='flex items-center gap-3 px-9  max-sm:px-3'>
                                 <img src="/chart.svg" alt="chart" className='w-5 h-5'/>
                                 <p className='font-semibold text-[17px]'>Learning Progress (In Month)</p>
                             </div>

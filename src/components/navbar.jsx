@@ -3,8 +3,50 @@ import React, { useState } from 'react'
 export default function Navbar() {
   const [activeMenu, setActiveMenu] = useState('home')
 
+  // TAMBAHAN: buka/tutup hamburger menu
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  // TAMBAHAN: scroll ke section sesuai urutan menu
+  const handleNavigate = (e) => {
+    const index = [...e.currentTarget.children].findIndex((item) => item.contains(e.target))
+    if (index === -1) return
+
+    setMenuOpen(false)
+
+    const id = [null, 'profile', 'portfolio', 'contact'][index]
+    const target = id ? document.getElementById(id) : null
+    if (id && !target) return
+
+    // matikan efek freeze sementara: section dibuat setinggi satu layar
+    const pinned = document.querySelectorAll('#tech-stack, #journey')
+    pinned.forEach((section) => (section.style.maxHeight = 'calc(100svh + 1px)'))
+
+    // kembalikan tinggi semula setelah scroll berhenti, tanpa menggeser tampilan
+    let timer
+    const restore = () => {
+      window.removeEventListener('scroll', waitForStop)
+      const before = target?.getBoundingClientRect().top
+      pinned.forEach((section) => (section.style.maxHeight = ''))
+      if (target) {
+        window.scrollBy({ top: target.getBoundingClientRect().top - before, behavior: 'instant' })
+      }
+    }
+    const waitForStop = () => {
+      clearTimeout(timer)
+      timer = setTimeout(restore, 150)
+    }
+    window.addEventListener('scroll', waitForStop, { passive: true })
+    waitForStop()
+
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' })
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+  }
+
   return (
-    <div className="flex justify-between py-4 px-25">
+    <div className="flex justify-between py-4 px-25 relative max-md:items-center max-lg:px-8 max-sm:px-5">
       
       <div>
         <h3 className="font-medium font-oswald text-[#1E89FB] text-[28px]">
@@ -12,7 +54,24 @@ export default function Navbar() {
         </h3>
       </div>
 
-      <div className="flex gap-4">
+      {/* TAMBAHAN: tombol hamburger (hanya di layar kecil) */}
+      <button
+        type="button"
+        className="md:hidden p-2 text-[#1E89FB] hover:cursor-pointer"
+        onClick={() => setMenuOpen(!menuOpen)}
+        aria-label={menuOpen ? 'Tutup menu' : 'Buka menu'}
+        aria-expanded={menuOpen}
+      >
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <path d={menuOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 6h16M4 12h16M4 18h16'} />
+        </svg>
+      </button>
+
+      <div
+        className="flex gap-4 max-md:hidden max-md:data-[open=true]:flex max-md:absolute max-md:top-full max-md:inset-x-0 max-md:z-50 max-md:flex-col max-md:gap-2 max-md:bg-white max-md:p-4 max-md:shadow-lg"
+        data-open={menuOpen}
+        onClick={handleNavigate}
+      >
 
         {/* HOME */}
         <div

@@ -9,6 +9,7 @@ import Footer from './components/footer'
 import Project_detail from './components/project_detail'
 import Tech_stack from './components/tech_stack'
 import Chatbot from './components/chatbot'
+import Journey from "./components/journey"
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -32,10 +33,11 @@ function App() {
         <Route path='/' element={
           <>
             <Hero1/>
-            <Hero2/>
+            <div id="profile"><Hero2/></div>
             <Tech_stack/>
-            <Project/>
-            <Connect/>
+            <Journey/>
+            <div id="portfolio"><Project/></div>
+            <div id="contact"><Connect/></div>
             <Chatbot/>
           </>
         }/>
