@@ -58,7 +58,7 @@ export default function hero2() {
                     <p ref={descRef} className={`text-[16px] ml-0.5 -mt-2 max-xl:[&>br]:hidden ${descVisible? `opacity-100 translate-x-0 ${descAnimate ? 'transition-all duration-800 ease-out' : ''}`: 'opacity-0 -translate-x-40'}`}>I am a full-stack developer with over one year of experience building full-stack websites. <br /> I am currently expanding my knowledge 
                         in AI by integrating large language models (LLM) <br /> into systems using LangChain. I am currently enrolled in a fast-track master’s 
                         program to <br /> advance my knowledge of AI.</p>
-                    <div ref={buttonRef} className={`flex gap-4 justify-center items-center bg-[#1E89FB] w-40 py-2.5 rounded-xl hover:cursor-pointer ${buttonVisible? `opacity-100 translate-y-0 ${buttonAnimate ? 'transition-all duration-800 ease-out' : ''}`: 'opacity-0 translate-y-20'}`}>
+                    <div  onClick={() => document.querySelector('[data-open]')?.children[2].click()} ref={buttonRef} className={`flex gap-4 justify-center items-center bg-[#1E89FB] w-40 py-2.5 rounded-xl hover:cursor-pointer ${buttonVisible? `opacity-100 translate-y-0 ${buttonAnimate ? 'transition-all duration-800 ease-out' : ''}`: 'opacity-0 translate-y-20'}`}>
                         <p className='font-bold text-[15px] text-white'>View Project</p>
                         <img src="/arrow-icon.svg" alt="arrow" width={15} height={15}/>
                     </div>

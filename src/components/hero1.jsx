@@ -49,11 +49,11 @@ export default function hero1() {
           </div>
         </div>
         <div ref={contactRef} className={`flex gap-5 transition-all duration-900 ease-in-out max-sm:gap-3 ${contactVisible ? "opacity-100 translate-y-0": "opacity-0 translate-y-20"}`}>
-          <button className='flex gap-3 bg-[#1E89FB] w-40 px-3 py-2.5 max-sm:w-auto max-sm:flex-1 justify-center items-center rounded-3xl hover:cursor-pointer'>
+          <button onClick={() => document.querySelector('[data-open]')?.children[2].click()} className='flex gap-3 bg-[#1E89FB] w-40 px-3 py-2.5 max-sm:w-auto max-sm:flex-1 justify-center items-center rounded-3xl hover:cursor-pointer'>
             <p className='text-[15px] font-bold text-white'>Projects</p>
             <img src="/arrow-icon.svg" alt="arrow" width={20} height={20}/>
           </button>
-          <button className='flex gap-3 bg-white border-2 border-[#1E89FB] w-40 px-3 py-2.5 max-sm:w-auto max-sm:flex-1 justify-center items-center rounded-3xl hover:cursor-pointer'>
+          <button onClick={() => document.querySelector('[data-open]')?.children[3].click()} className='flex gap-3 bg-white border-2 border-[#1E89FB] w-40 px-3 py-2.5 max-sm:w-auto max-sm:flex-1 justify-center items-center rounded-3xl hover:cursor-pointer'>
             <p className='text-[15px] font-bold text-[#1E89FB]'>Connect</p>
             <img src="/Contact.svg" alt="mail" width={24} height={24}/>
           </button>
